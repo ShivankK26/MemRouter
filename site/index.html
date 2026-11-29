@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemRouter</title>
+<meta name="description" content="One API for agent memory. One scoreboard nobody owns. An open-source library that puts memory providers behind the same two calls, and a public scoreboard that tests them all the same way.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Chivo+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="wrap header">
+  <a href="#top" class="logo" aria-label="MemRouter home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#ffd60a"/><path d="M12 18H52V46H43V30.25a3.25 3.25 0 0 0-6.5 0V46H27.5V30.25a3.25 3.25 0 0 0-6.5 0V46H12Z" fill="#121815"/></svg>
+    <span>memrouter</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#scoreboard">Scoreboard</a>
+    <a href="#method">Method</a>
+    <a href="#library">Library</a>
+    <a href="#limits">Limits</a>
+    <a href="https://github.com/ShivankK26/MemRouter" class="btn btn-outline">View on GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="wrap hero">
+  <div class="hero-copy">
+    <h1 class="display">One API for agent memory. One scoreboard nobody owns.</h1>
+    <p class="subline">MemRouter is an open-source library that puts memory providers behind the same two calls, and a public scoreboard that tests them all the same way.</p>
+    <div class="actions">
+      <a href="#scoreboard" class="btn btn-primary">Read the scoreboard</a>
+      <div class="install">
+        <code id="install-cmd">pip install memrouter</code>
+        <button type="button" id="copy-btn" data-copy="pip install memrouter">Copy the command</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scoreboard" class="board">
+    <div class="board-head">
+      <h2 class="heading">Recall accuracy</h2>
+      <p class="caption">LongMemEval, [N] questions</p>
+    </div>
+    <div class="rows">
+      <div class="row lead"><span class="rank">1</span><span class="name">Provider A</span><div class="bar" style="width:100%"></div><span class="score">[score]</span></div>
+      <div class="row"><span class="rank">2</span><span class="name">Provider B</span><div class="bar" style="width:86%"></div><span class="score">[score]</span></div>
+      <div class="row"><span class="rank">3</span><span class="name">Provider C</span><div class="bar" style="width:71%"></div><span class="score">[score]</span></div>
+      <div class="row"><span class="rank">4</span><span class="name">Baseline</span><div class="bar" style="width:52%"></div><span class="score">[score]</span></div>
+    </div>
+    <p class="caption">Sample layout with placeholder bars. Real names and scores appear after the first public run. Baseline is plain vector search.</p>
+  </div>
+</section>
+
+<section id="method" class="band section">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+    <div class="stack" style="max-width:640px">
+      <h2 class="title">Same test. Same judge. Your keys.</h2>
+      <p class="muted">Every provider publishes its own benchmark, run its own way. We run one test on all of them and publish how.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3 class="heading">The same conversations</h3>
+        <p class="muted">Each provider stores the same public benchmark chats and answers the same questions, with the same number of memories retrieved.</p>
+      </div>
+      <div class="col">
+        <h3 class="heading">The same judge</h3>
+        <p class="muted">One answer model and one strict judge grade every provider. The judge prompt is in the repository, so you can read exactly what counts as a correct recall.</p>
+      </div>
+      <div class="col">
+        <h3 class="heading">Your own keys</h3>
+        <p class="muted">Re-run any result with your provider keys. They stay in your environment. If your numbers differ from ours, open an issue with the run log.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="library" class="wrap section split">
+  <div class="text stack">
+    <h2 class="title">Two calls, any provider</h2>
+    <p class="muted">Add messages and search them. Change one word to change the provider behind them.</p>
+    <h3 class="heading" style="margin-top:16px">Switch without starting over</h3>
+    <p class="muted">MemRouter keeps the original messages in a file on your machine. To switch, it replays that file into the new provider, which builds its own memory from it.</p>
+    <p class="muted">The file never passes through us. The new provider charges you for processing the history, and its answers may differ from the old one's.</p>
+  </div>
+  <div class="code stack">
+    <div class="codeblock"><pre>from memrouter import Memory
+
+mem = Memory(provider="mem0")
+
+mem.add(messages)
+mem.search("Which city did I say I was moving to?")</pre></div>
+    <div class="codeblock"><pre>$ memrouter migrate --to zep
+Replaying [N] messages from ./memrouter.log
+Done. Provider is now zep.</pre></div>
+    <p class="caption">Planned providers at launch: Mem0, Zep, Supermemory and a plain vector-search baseline.</p>
+  </div>
+</section>
+
+<section id="playground" class="band section">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+    <div class="stack" style="max-width:640px">
+      <h2 class="title">Ask every memory the same question</h2>
+      <p class="muted">Feed one long conversation to each provider, then ask about something said early on. The playground shows each answer with its latency and cost.</p>
+    </div>
+    <div class="question">
+      <span class="caption">Question</span>
+      <span style="font-weight:500">Which city did I say I was moving to?</span>
+    </div>
+    <div class="cols">
+      <div class="pg">
+        <div class="pg-head"><h3 class="heading" style="font-size:16px">Provider A</h3><span class="pill pill-pass">Pass</span></div>
+        <p>[Answer from provider A]</p>
+        <p class="data muted">[ms] ms   $[cost]</p>
+      </div>
+      <div class="pg">
+        <div class="pg-head"><h3 class="heading" style="font-size:16px">Provider B</h3><span class="pill pill-pass">Pass</span></div>
+        <p>[Answer from provider B]</p>
+        <p class="data muted">[ms] ms   $[cost]</p>
+      </div>
+      <div class="pg">
+        <div class="pg-head"><h3 class="heading" style="font-size:16px">Provider C</h3><span class="pill pill-miss">Miss</span></div>
+        <p>[Answer from provider C]</p>
+        <p class="data muted">[ms] ms   $[cost]</p>
+      </div>
+      <div class="pg">
+        <div class="pg-head"><h3 class="heading" style="font-size:16px">Baseline</h3><span class="pill pill-miss">Miss</span></div>
+        <p>[Answer from the baseline]</p>
+        <p class="data muted">[ms] ms   $[cost]</p>
+      </div>
+    </div>
+    <p class="caption">Sample layout. Pass and miss marks here are placeholders, not results.</p>
+  </div>
+</section>
+
+<section id="limits" class="wrap section limits">
+  <h2 class="title">What the scoreboard can't tell you</h2>
+  <ul>
+    <li><strong>How a provider does on your data.</strong> <span class="muted">Benchmark chats are not your users' chats. Replay your own history to find out.</span></li>
+    <li><strong>Who wins a close race.</strong> <span class="muted">When scores sit within the margin of error, we highlight nobody and say so.</span></li>
+    <li><strong>What happens next month.</strong> <span class="muted">Providers ship updates. Every result carries its run date, and old runs stay visible.</span></li>
+    <li><strong>Anything beyond recall.</strong> <span class="muted">We measure accuracy, latency and cost. Security, support and pricing terms are yours to check.</span></li>
+  </ul>
+</section>
+
+<section id="github" class="closing section">
+  <div class="wrap">
+    <div class="stack" style="flex:1 1 420px;min-width:0">
+      <h2 class="title">Run it on your own history</h2>
+      <p>The library and the test harness are open source. If you think a result is wrong, send a pull request with your run.</p>
+    </div>
+    <div class="actions">
+      <a href="https://github.com/ShivankK26/MemRouter" class="btn btn-primary">View on GitHub</a>
+      <a href="#scoreboard" class="btn btn-outline">Read the scoreboard</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer caption">
+  <span>MemRouter is open source and not affiliated with any memory provider.</span>
+  <span><a href="https://github.com/ShivankK26/MemRouter/blob/main/LICENSE">MIT licence</a></span>
+</footer>
+
+<script>
+  var btn = document.getElementById('copy-btn');
+  btn.addEventListener('click', function () {
+    var text = btn.getAttribute('data-copy');
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the command'; }, 1500); };
+    var fail = function () { btn.textContent = 'Copy failed, select the text'; setTimeout(function () { btn.textContent = 'Copy the command'; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else { fail(); }
+  });
+</script>
+</body>
+</html>
